@@ -37,3 +37,17 @@ After working through the lab, students should be able to:
 - Read and write a clear penetration test report with risk ratings and remediation advice.
 - Map attacker behavior to the MITRE ATT&CK framework.
 - Switch to the defender's perspective: review logs, build detections, and harden systems.
+
+
+🔒 Network Isolation & Safety Requirements
+
+Treat these as mandatory, not optional:
+
+- Isolated subnet. Place every lab VM on a dedicated virtual network (host-only / internal network / dedicated VLAN) behind pfSense.
+- Default-deny egress. Block all outbound traffic from the lab LAN by default. Allow only what you need (e.g., temporary updates), then close it again.
+- No bridging to your real LAN. Never attach a lab VM directly to your home or corporate network.
+- No inbound exposure. Do not port-forward or publish any lab service to the internet.
+- Snapshots. Take a clean snapshot of every VM before you start. Revert after each exercise.
+- Keep credentials fake. Use throwaway credentials unique to the lab.
+- Separate hypervisor user / profile if possible, so a VM escape or mistake has limited blast radius.
+- Document your setup (IP plan, credentials, firewall rules) so you can reproduce and audit it.
