@@ -1,0 +1,9 @@
+{
+  "serviceName": "Internal Payment Gateway Connector",
+  "version": "1.2.1",
+  "mock_api_key_id": "bb_payment_23456789ABCDEF",
+  "mock_secret_key": "sk_test_1337_aBcDeFgHiJkLmNoP",
+  "status": "Inactive - Use only for local testing environment.",
+  "expiry": "2025-12-31T23:59:59Z",
+  "jira_reference": "BANK-4599_Cleanup_Dec_31"
+}

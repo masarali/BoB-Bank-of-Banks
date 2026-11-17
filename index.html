@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك البنوك - شريكك المالي الموثوق</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom font (Inter is highly legible and supports Arabic) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f8f8;
+            color: #1e293b; /* Slate-800 */
+        }
+        /* Custom styles for elegance */
+        .card {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        /* Active link styling */
+        .nav-link.active {
+            font-weight: 700;
+            border-bottom-width: 3px;
+            border-bottom-color: #0d9488; /* Teal-600 */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Bank Name -->
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold text-teal-600 tracking-wider">بنك البنوك</span>
+                </div>
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-4 space-x-reverse">
+                    <a href="#" data-page="home" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-md font-medium rounded-t-lg transition duration-150 active">الصفحة الرئيسية</a>
+                    <a href="#" data-page="about" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-md font-medium rounded-t-lg transition duration-150">من نحن</a>
+                    <a href="#" data-page="services" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-md font-medium rounded-t-lg transition duration-150">الخدمات</a>
+                    <a href="#" data-page="contact" class="nav-link text-gray-700 hover:text-teal-600 px-3 py-2 text-md font-medium rounded-t-lg transition duration-150">اتصل بنا</a>
+                </div>
+                <!-- Online Banking Button -->
+                <div>
+                   
+                    
+                    <a href="login.php" style="
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #007bff; /* Blue background */
+    color: white; /* White text */
+    text-align: center;
+    text-decoration: none; /* Remove underline */
+    border-radius: 10px; /* Rounded corners */
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+">  تسجيل الدخول</a>
+
+		    <a href="index_en.html" style="
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #007bff; /* Blue background */
+    color: white; /* White text */
+    text-align: center;
+    text-decoration: none; /* Remove underline */
+    border-radius: 10px; /* Rounded corners */
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+">English</a>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        <!-- Home Section (Page 1) -->
+        <section id="page-home" class="page-content container mx-auto px-4 py-16 text-center" style="display: block;">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6">شريكك المالي الموثوق </h1>
+                <p class="text-xl text-gray-600 mb-10">
+                    تأسس بنك البنوك لخدمتك بأفضل الحلول المصرفية الرقمية والشخصية، مع التزام ثابت بالشفافية والابتكار والأمان.
+                </p>
+                <div class="space-x-4 space-x-reverse">
+                    <button data-page="services" class="page-switch-btn bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-xl focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50">
+                        اكتشف خدماتنا
+                    </button>
+                    <button data-page="about" class="page-switch-btn border border-teal-600 text-teal-600 hover:bg-teal-50 font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50">
+                        تعرف على رؤيتنا
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                    <div class="text-teal-600 mb-4 mx-auto w-12 h-12 flex items-center justify-center rounded-full bg-teal-50">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">أمان متقدم</h3>
+                    <p class="text-gray-500">نستخدم أحدث تقنيات التشفير لحماية بياناتك وأموالك من أي تهديدات خارجية.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                    <div class="text-teal-600 mb-4 mx-auto w-12 h-12 flex items-center justify-center rounded-full bg-teal-50">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">سرعة ومرونة</h3>
+                    <p class="text-gray-500">إجراء المعاملات المصرفية لحظياً من أي مكان عبر تطبيقنا ومنصتنا الرقمية سهلة الاستخدام.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                    <div class="text-teal-600 mb-4 mx-auto w-12 h-12 flex items-center justify-center rounded-full bg-teal-50">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zM9 9h6"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">دعم متخصص</h3>
+                    <p class="text-gray-500">فريق من الخبراء جاهز للإجابة على استفساراتك وتقديم المشورة المالية على مدار الساعة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section (Page 2) -->
+        <section id="page-about" class="page-content container mx-auto px-4 py-16" style="display: none;">
+            <div class="max-w-5xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg">
+                <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b pb-4 border-teal-200">من نحن: التزامنا بالتميز</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-4">رؤيتنا</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            أن نكون البنك الرائد في المنطقة، ليس فقط من حيث حجم الأصول، ولكن من حيث جودة الخدمة ورضا العملاء والابتكار المستمر في الحلول المالية. نحن نهدف إلى بناء مستقبل مالي مستدام لكل فرد وشركة نتعامل معها.
+                        </p>
+                        
+                        <h3 class="text-2xl font-semibold text-teal-600 mb-4">قيمنا الجوهرية</h3>
+                        <ul class="text-gray-600 list-disc pr-5 space-y-2">
+                            <li><span class="font-medium text-gray-800">النزاهة:</span> نعمل بأعلى مستويات الشفافية والمسؤولية الأخلاقية.</li>
+                            <li><span class="font-medium text-gray-800">التركيز على العميل:</span> نضع احتياجاتك في صميم كل قرار نتخذه.</li>
+                            <li><span class="font-medium text-gray-800">الابتكار:</span> نسعى دائماً لتقديم حلول مصرفية حديثة ورقمية.</li>
+                            <li><span class="font-medium text-gray-800">الاحترافية:</span> فريق عمل مؤهل لتقديم أفضل المشورات والخدمات.</li>
+                        </ul>
+                    </div>
+                    
+                                    </div>
+
+                <div class="mt-10 pt-6 border-t border-teal-200">
+                    <h3 class="text-2xl font-semibold text-teal-600 mb-4">تاريخنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        تأسس بنك البنوك في عام 2005 برؤية واضحة لسد الفجوة في الخدمات المصرفية الرقمية. على مدى العقدين الماضيين، نما البنك ليصبح مؤسسة مالية محترمة تخدم ملايين العملاء عبر شبكة واسعة من الفروع ومنصات رقمية متطورة.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Services Section (Page 3) -->
+        <section id="page-services" class="page-content container mx-auto px-4 py-16" style="display: none;">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-gray-900 mb-10 text-center">مجموعة شاملة من الخدمات المصرفية </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service 1: Personal Accounts -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3v-5a3 3 0 00-3-3H6a3 3 0 00-3 3v5a3 3 0 003 3z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">الحسابات الشخصية</h3>
+                        <p class="text-gray-500 text-sm">حلول ادخار وحسابات جارية مرنة تناسب كافة الاحتياجات. افتح حسابك في دقائق قليلة.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+                    
+                    <!-- Service 2: Loans and Financing -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6m11 0V7a4 4 0 00-4-4H9a4 4 0 00-4 4v12m7 0h4m-4 0v-6a2 2 0 012-2h2a2 2 0 012 2v6m-4 0h4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">القروض والتمويل</h3>
+                        <p class="text-gray-500 text-sm">قروض شخصية وعقارية وتجارية بأسعار فائدة تنافسية وخطط سداد مريحة.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+
+                    <!-- Service 3: Corporate Banking -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2m12 0h-4m4 0h2"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">الخدمات المصرفية للشركات</h3>
+                        <p class="text-gray-500 text-sm">إدارة النقد، تمويل التجارة، وخدمات الخزانة لدعم نمو أعمالك.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+                    
+                    <!-- Service 4: Investments -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6m11 0V7a4 4 0 00-4-4H9a4 4 0 00-4 4v12m7 0h4m-4 0v-6a2 2 0 012-2h2a2 2 0 012 2v6m-4 0h4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">الاستثمار وإدارة الثروات</h3>
+                        <p class="text-gray-500 text-sm">نصائح استثمارية متخصصة ومحافظ متنوعة لتحقيق أهدافك المالية طويلة الأمد.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+
+                    <!-- Service 5: Credit Cards -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3v-5a3 3 0 00-3-3H6a3 3 0 00-3 3v5a3 3 0 003 3z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">البطاقات الائتمانية</h3>
+                        <p class="text-gray-500 text-sm">مجموعة من البطاقات الائتمانية والمسبقة الدفع بمزايا حصرية ونقاط مكافآت.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+
+                    <!-- Service 6: Digital Banking -->
+                    <div class="card bg-white p-6 rounded-xl border border-teal-100 hover:border-teal-300">
+                        <div class="text-teal-600 mb-4 text-3xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">الخدمات الرقمية</h3>
+                        <p class="text-gray-500 text-sm">تطبيق جوال متكامل ومنصة ويب آمنة لإدارة جميع معاملاتك عن بعد.</p>
+                        <a href="#" class="mt-4 block text-teal-600 hover:text-teal-800 font-medium">اطلع على التفاصيل &larr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Page 4) -->
+        <section id="page-contact" class="page-content container mx-auto px-4 py-16" style="display: none;">
+            <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg border border-gray-100">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6 text-center">تواصل معنا</h2>
+                <p class="text-center text-lg text-gray-600 mb-10">
+                    نحن هنا لخدمتك. املأ النموذج أدناه وسيقوم أحد ممثلينا بالرد عليك في أقرب وقت ممكن.
+                </p>
+
+                <!-- Contact Form (Basic structure for demonstration) -->
+                <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div>
+                        <label for="full_name" class="block text-sm font-medium text-gray-700 mb-1">الاسم الكامل</label>
+                        <input type="text" id="full_name" name="full_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="أدخل اسمك بالكامل">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="example@bankofbanks.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">الرسالة</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="كيف يمكننا مساعدتك اليوم؟"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 px-4 rounded-lg text-lg transition duration-300 shadow-md focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50">
+                        إرسال الرسالة
+                    </button>
+                    
+                    <!-- Message Box for Alert replacement -->
+                    <div id="form-message" class="mt-4 p-4 text-center text-sm rounded-lg hidden" role="alert"></div>
+                </form>
+
+                <div class="mt-10 border-t pt-8 border-gray-200 text-center">
+                    <p class="text-lg font-medium text-gray-800 mb-4">أو اتصل بنا مباشرة:</p>
+                    <p class="text-gray-600">
+                        هاتف: <span dir="ltr">+966 50 123 4567</span> | فاكس: <span dir="ltr">+966 50 765 4321</span><br>
+                        العنوان:مدينة البنوك، بلد المصارف، شارع التنمية المالية رقم 198. 
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-lg font-semibold mb-2">بنك البنوك</p>
+            <p class="text-sm text-gray-500">جميع الحقوق محفوظة &copy; 2026</p>
+            <div class="mt-4 text-sm space-x-4 space-x-reverse">
+                <a href="#" data-page="services" class="page-switch-btn text-gray-500 hover:text-teal-400">السياسات والخصوصية</a>
+                <a href="#" data-page="about" class="page-switch-btn text-gray-400 hover:text-teal-400">الوظائف</a>
+                
+                  <p class="text-sm text-orange-400"> هذا البنك وكل ما ورد في هذا التقرير عبارة عن منصة خيالية بالكامل تم تطويرها واستخدامها حصرياً لأغراض تعليمية، تدريبية، وتجريبية في مجال الأمن السيبراني واختبار الاختراق. جميع البيانات، الحسابات، المعاملات، والهياكل الوظيفية الواردة ضمن هذا النظام ليست حقيقية ولا تعود لأي مؤسسة مالية أو أفراد. يُحظر استخدام هذا النظام لأي نشاط مالي فعلي، أو إدخال معلومات شخصية حساسة، أو الاعتماد عليه كمرجع تشغيلي. </p>
+            </div>
+        </div>
+         
+    </footer>
+
+    <!-- JavaScript for Page Switching and Form Handling -->
+    <script>
+        // Function to handle page switching
+        function showPage(pageId) {
+            // Hide all content sections
+            const contentSections = document.querySelectorAll('.page-content');
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show the requested section
+            const targetSection = document.getElementById('page-' + pageId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            }
+
+            // Update active state in navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Event listeners for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Event listeners for page switch buttons (e.g., from hero to services)
+        document.querySelectorAll('.page-switch-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Function to handle form submission (replaces alert/confirm)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const messageBox = document.getElementById('form-message');
+            
+            // Clear previous message
+            messageBox.textContent = '';
+            messageBox.classList.add('hidden');
+            messageBox.classList.remove('bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+
+            // Simulate form processing success
+            setTimeout(() => {
+                messageBox.textContent = 'تم استلام رسالتك بنجاح. سنقوم بالرد عليك قريباً.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+                
+                // Clear the form fields (for realism)
+                event.target.reset();
+            }, 500);
+            
+            // In a real application, you would send data to a server here.
+            // Example for a potential vulnerability testing spot: 
+            // The form fields (full_name, email, message) are typical targets for XSS/Injection.
+            console.log("Form submission simulated.");
+        }
+
+        // Initialize the page to 'home' on load
+        window.onload = function() {
+            showPage('home');
+        };
+    </script>
+</body>
+</html>

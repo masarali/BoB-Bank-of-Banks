@@ -1,0 +1,30 @@
+# LDAP Data Interchange Format (LDIF) for Bank of Banks
+# Date: 20251118120000Z
+dn: cn=Omar.Hassan,ou=Users,dc=bankofbanks,dc=cc
+cn: Omar Hassan
+givenName: Omar
+sn: Hassan
+mail: omar.hassan@bankofbanks.cc
+telephoneNumber: +971-4-555-1234
+title: Senior Developer
+objectClass: top
+objectClass: person
+
+dn: cn=Maha.Ali,ou=Users,dc=bankofbanks,dc=cc
+cn: Maha Ali
+givenName: Maha
+sn: Ali
+mail: maha.ali@bankofbanks.cc
+telephoneNumber: +971-4-555-4321
+title: Risk Analyst
+objectClass: top
+objectClass: person
+
+# This entry is for a high-privilege service account used for system administration.
+dn: cn=SVC-Deploy,ou=ServiceAccounts,dc=bankofbanks,dc=cc
+cn: SVC-Deploy
+mail: svc-deploy@bankofbanks.cc
+title: Automated Deployment Service
+description: Used for RDP access and application deployment.
+objectClass: top
+objectClass: person

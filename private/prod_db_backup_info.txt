@@ -1,0 +1,9 @@
+-- WARNING --
+Do NOT commit this file. Delete after setup is verified.
+- Production DB Backup Location -
+Server: 10.10.10.245 (Internal-only, needs VPN)
+User: bob_svc_user
+PASS: C0mpl!c@ted_Passw0rd_to_Change (Placeholder-MUST CHANGE)
+Last Backup: 2025-11-15 03:00:00 UTC
+Backup Path: /mnt/bankofbanks/secure/prod/daily_dumps/
+Access Group: DB-Admins-Only

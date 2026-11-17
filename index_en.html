@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    </head>
+<body>
+    <header>
+        <h1>BoB</h1>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.php"> User Login</a></li>
+                <li><a href="register.php"> Register Account</a></li>
+                <li><a href="admin.php"> Admin Panel</a></li> 
+            </ul>
+        </nav>
+        </header>
+        <h2>Welcome to the Bank of Banks!</h2>
+    </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Banks - Your Secure Financial Partner</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#003366', // Deep Navy Blue
+                        'secondary': '#f4f7f9', // Light off-white/grey
+                        'accent': '#FFD700', // Gold for accents
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Use Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom scrollbar style for elegance */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #00336650;
+            border-radius: 4px;
+        }
+        body {
+            background-color: #f4f7f9;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#" onclick="showSection('home'); return false;" class="text-2xl font-bold text-primary tracking-tight transition duration-300 hover:text-accent">
+                Bank of Banks
+            </a>
+            
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="#" onclick="showSection('home'); return false;" class="nav-link text-primary hover:text-accent transition duration-300">Home</a>
+                <a href="#" onclick="showSection('services'); return false;" class="nav-link text-primary hover:text-accent transition duration-300">Services</a>
+                <a href="#" onclick="showSection('about'); return false;" class="nav-link text-primary hover:text-accent transition duration-300">About Us</a>
+                <a href="#" onclick="showSection('contact'); return false;" class="nav-link text-primary hover:text-accent transition duration-300">Contact</a>
+            </nav>
+
+            <!-- Login/Enroll Button -->
+            <button onclick="showSection('login');" class="hidden md:block bg-primary text-white px-5 py-2 rounded-lg font-semibold hover:bg-primary/90 transition duration-300 shadow-lg">
+                Login / Enroll
+            </button>
+            
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none p-2 rounded-md hover:bg-secondary transition duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <a href="#" onclick="showSection('home'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">Home</a>
+            <a href="#" onclick="showSection('services'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">Services</a>
+            <a href="#" onclick="showSection('about'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">About Us</a>
+            <a href="#" onclick="showSection('contact'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary transition duration-300">Contact</a>
+            <a href="#" onclick="showSection('login'); closeMobileMenu(); return false;" class="block px-4 py-3 bg-primary text-white hover:bg-primary/90 transition duration-300 font-semibold">Login / Enroll</a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-screen">
+        
+        <!-- Home Section -->
+        <section id="home" class="content-section">
+            <div class="text-center py-20 bg-white rounded-xl shadow-xl mb-12">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-primary mb-4 leading-tight">
+                    Banking Reimagined.
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                    Secure your future with Bank of Banks, where tradition meets innovation.
+                </p>
+                <div class="space-x-4">
+                    <button onclick="showSection('login');" class="bg-accent text-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-accent/80 transition duration-300 shadow-md">
+                        Open Account
+                    </button>
+                    <button onclick="showSection('services');" class="border border-primary text-primary px-8 py-3 rounded-full font-bold text-lg hover:bg-secondary transition duration-300">
+                        View Services
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feature Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mt-12">
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="text-4xl text-primary mb-4">
+                        <span class="inline-block w-8 h-8 rounded-full bg-primary text-white leading-8">S</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Superior Security</h3>
+                    <p class="text-gray-600">State-of-the-art encryption and fraud protection keep your assets safe.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="text-4xl text-primary mb-4">
+                        <span class="inline-block w-8 h-8 rounded-full bg-primary text-white leading-8">P</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Personalized Planning</h3>
+                    <p class="text-gray-600">Dedicated advisors help you plan for every life stage, from retirement to major purchases.</p>
+                </div>
+                <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-500 transform hover:-translate-y-1">
+                    <div class="text-4xl text-primary mb-4">
+                        <span class="inline-block w-8 h-8 rounded-full bg-primary text-white leading-8">E</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Effortless Experience</h3>
+                    <p class="text-gray-600">Manage all your finances easily through our intuitive mobile and desktop platforms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="content-section hidden">
+            <h2 class="text-4xl font-bold text-primary mb-8 border-b-2 border-accent pb-2">Our Comprehensive Services</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service Card 1: Checking -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">Checking Accounts</h3>
+                    <p class="text-gray-600 mb-4">Everyday banking with no minimum balance fees and worldwide ATM reimbursement.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 space-y-1">
+                        <li>Instant digital transfers</li>
+                        <li>Overdraft protection</li>
+                        <li>High-yield options</li>
+                    </ul>
+                </div>
+                <!-- Service Card 2: Savings -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">High-Yield Savings</h3>
+                    <p class="text-gray-600 mb-4">Grow your wealth faster with industry-leading annual percentage yields (APY).</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 space-y-1">
+                        <li>Tiered interest rates</li>
+                        <li>Automatic savings plans</li>
+                        <li>No monthly service fees</li>
+                    </ul>
+                </div>
+                <!-- Service Card 3: Loans -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">Mortgages & Loans</h3>
+                    <p class="text-gray-600 mb-4">Competitive rates on home loans, auto loans, and personal lines of credit.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 space-y-1">
+                        <li>Fast pre-approval process</li>
+                        <li>Flexible repayment terms</li>
+                        <li>Dedicated loan officers</li>
+                    </ul>
+                </div>
+                <!-- Service Card 4: Investing -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <h3 class="text-2xl font-semibold text-primary mb-3">Wealth Management</h3>
+                    <p class="text-gray-600 mb-4">Full-service investment strategies from retirement planning to estate management.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-500 space-y-1">
+                        <li>Brokerage accounts</li>
+                        <li>Retirement portfolios</li>
+                        <li>Tax planning support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="content-section hidden">
+            <h2 class="text-4xl font-bold text-primary mb-8 border-b-2 border-accent pb-2">About Bank of Banks</h2>
+
+            <div class="bg-white p-8 rounded-xl shadow-xl">
+                <h3 class="text-3xl font-semibold text-primary mb-4">Our History and Vision</h3>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Founded in 1982 with a commitment to community and fiscal responsibility, Bank of Banks has grown into a leading national institution while retaining our core values. We believe that banking should be a force for good, empowering individuals and businesses to achieve their greatest ambitions. Our vision is to be the most trusted financial partner, known for our integrity, security, and forward-thinking service.
+                </p>
+
+                <h3 class="text-3xl font-semibold text-primary mb-4 mt-8">Our Leadership</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Leader Card 1 -->
+                    <div class="text-center p-4 rounded-lg bg-secondary">
+                         <img src="https://placehold.co/100x100/CCCCCC/003366?text=CEO" alt="CEO Placeholder" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
+                        <p class="font-bold text-lg">Elias Thorne</p>
+                        <p class="text-primary text-sm">Chief Executive Officer</p>
+                    </div>
+                    <!-- Leader Card 2 -->
+                    <div class="text-center p-4 rounded-lg bg-secondary">
+                        <img src="https://placehold.co/100x100/AAAAAA/003366?text=CFO" alt="CFO Placeholder" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
+                        <p class="font-bold text-lg">Dr. Serena Patel</p>
+                        <p class="text-primary text-sm">Chief Financial Officer</p>
+                    </div>
+                    <!-- Leader Card 3 -->
+                    <div class="text-center p-4 rounded-lg bg-secondary">
+                        <img src="https://placehold.co/100x100/999999/003366?text=CTO" alt="CTO Placeholder" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
+                        <p class="font-bold text-lg">Marcus Chen</p>
+                        <p class="text-primary text-sm">Chief Technology Officer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section hidden">
+            <h2 class="text-4xl font-bold text-primary mb-8 border-b-2 border-accent pb-2">Get in Touch</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="bg-white p-8 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">Our Main Office</h3>
+                    <address class="not-italic text-gray-700 space-y-3">
+                        <p><strong>Headquarters:</strong> 100 Financial Avenue, Suite 500, Cityplace, 10001</p>
+                        <p><strong>Phone:</strong> (555) 123-BANK (2265)</p>
+                        <p><strong>Email:</strong> support@bankofbanks.com</p>
+                        <p><strong>Hours:</strong> Mon - Fri, 9:00 AM - 5:00 PM EST</p>
+                    </address>
+                </div>
+
+                <!-- Mock Contact Form -->
+                <div class="bg-white p-8 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">Send Us a Message</h3>
+                    <form onsubmit="handleFormSubmit(event, 'contact-form');" class="space-y-4">
+                        <div>
+                            <label for="c_name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="c_name" name="c_name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                        </div>
+                        <div>
+                            <label for="c_email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="c_email" name="c_email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                        </div>
+                        <div>
+                            <label for="c_message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="c_message" name="c_message" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white px-5 py-3 rounded-lg font-semibold hover:bg-primary/90 transition duration-300 shadow-md">
+                            Submit Inquiry
+                        </button>
+                        <div id="contact-form-message" class="mt-3 p-3 bg-secondary text-primary rounded-lg hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Enroll Section (Common target for security demos) -->
+        <section id="login" class="content-section hidden">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                <h2 class="text-4xl font-bold text-primary mb-6 text-center">Access Your Account</h2>
+
+                <!-- Tabs for Login/Enroll -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button id="tab-login" onclick="switchLoginTab('login-form')" class="w-1/2 py-3 text-lg font-semibold border-b-2 border-primary text-primary transition duration-300">Login</button>
+                    <button id="tab-enroll" onclick="switchLoginTab('enroll-form')" class="w-1/2 py-3 text-lg font-semibold text-gray-500 border-b-2 border-transparent hover:border-gray-300 transition duration-300">Enroll</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleFormSubmit(event, 'login-form');" class="space-y-6">
+                    <div>
+                        <label for="l_username" class="block text-sm font-medium text-gray-700 mb-1">Username / Account ID</label>
+                        <input type="text" id="l_username" name="l_username" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                    </div>
+                    <div>
+                        <label for="l_password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="l_password" name="l_password" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white px-5 py-3 rounded-lg font-bold text-lg hover:bg-primary/90 transition duration-300 shadow-xl">
+                        Sign In
+                    </button>
+                    <div id="login-form-message" class="mt-3 p-3 bg-secondary text-primary rounded-lg hidden"></div>
+                </form>
+
+                <!-- Enrollment Form (Hidden by default) -->
+                <form id="enroll-form" onsubmit="handleFormSubmit(event, 'enroll-form');" class="space-y-6 hidden">
+                    <div>
+                        <label for="e_name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="e_name" name="e_name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                    </div>
+                    <div>
+                        <label for="e_email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" id="e_email" name="e_email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                    </div>
+                    <div>
+                        <label for="e_new_pass" class="block text-sm font-medium text-gray-700 mb-1">Create Password</label>
+                        <input type="password" id="e_new_pass" name="e_new_pass" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-200">
+                    </div>
+                    <button type="submit" class="w-full bg-accent text-primary px-5 py-3 rounded-lg font-bold text-lg hover:bg-accent/90 transition duration-300 shadow-xl">
+                        Complete Enrollment
+                    </button>
+                    <div id="enroll-form-message" class="mt-3 p-3 bg-secondary text-primary rounded-lg hidden"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-12 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Bank of Banks. All Rights Reserved. Member FDIC. Equal Housing Lender.</p>
+            <p class="mt-2 text-gray-400">Disclaimer: This is a fictitious website for demonstration purposes only.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Navigation and Form Handling -->
+    <script>
+        // Maps section IDs to their corresponding navigation element IDs for active state management
+        const sectionMap = {
+            'home': 'Home', 
+            'services': 'Services', 
+            'about': 'About Us', 
+            'contact': 'Contact', 
+            'login': 'Login / Enroll' 
+        };
+
+        /**
+         * Switches the active content section.
+         * @param {string} sectionId - The ID of the section to show.
+         */
+        function showSection(sectionId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show the requested section
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+            
+            // Scroll to top of the content area
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Handles the mock submission of forms.
+         * @param {Event} event - The form submission event.
+         * @param {string} formType - Identifier for the form (e.g., 'contact-form', 'login-form').
+         */
+        function handleFormSubmit(event, formType) {
+            event.preventDefault(); 
+            
+            let messageElementId;
+            let successMessage;
+
+            if (formType === 'contact-form') {
+                messageElementId = 'contact-form-message';
+                successMessage = 'Thank you for your inquiry. A representative will contact you shortly.';
+            } else if (formType === 'login-form') {
+                messageElementId = 'login-form-message';
+                successMessage = 'Login successful! Redirecting to dashboard... (This is a mock response)';
+            } else if (formType === 'enroll-form') {
+                messageElementId = 'enroll-form-message';
+                successMessage = 'Enrollment complete! You can now log in. (This is a mock response)';
+            }
+
+            const messageElement = document.getElementById(messageElementId);
+            if (messageElement) {
+                messageElement.textContent = successMessage;
+                messageElement.classList.remove('hidden');
+                
+                // Clear the form fields after a short delay (except for login, which typically redirects)
+                if (formType !== 'login-form') {
+                    event.target.reset();
+                }
+                
+                // Hide the message after 5 seconds
+                setTimeout(() => {
+                    messageElement.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+        /**
+         * Switches between Login and Enrollment tabs.
+         */
+        function switchLoginTab(formId) {
+            const loginForm = document.getElementById('login-form');
+            const enrollForm = document.getElementById('enroll-form');
+            const loginTab = document.getElementById('tab-login');
+            const enrollTab = document.getElementById('tab-enroll');
+
+            if (formId === 'login-form') {
+                loginForm.classList.remove('hidden');
+                enrollForm.classList.add('hidden');
+                loginTab.classList.add('border-primary', 'text-primary');
+                loginTab.classList.remove('border-transparent', 'text-gray-500');
+                enrollTab.classList.add('border-transparent', 'text-gray-500');
+                enrollTab.classList.remove('border-primary', 'text-primary');
+            } else {
+                loginForm.classList.add('hidden');
+                enrollForm.classList.remove('hidden');
+                enrollTab.classList.add('border-primary', 'text-primary');
+                enrollTab.classList.remove('border-transparent', 'text-gray-500');
+                loginTab.classList.add('border-transparent', 'text-gray-500');
+                loginTab.classList.remove('border-primary', 'text-primary');
+            }
+        }
+        
+        // --- Mobile Menu Toggle Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Initialize the page to show the home section
+        window.onload = () => {
+            showSection('home');
+        };
+    </script>
+</body>
+</html>
