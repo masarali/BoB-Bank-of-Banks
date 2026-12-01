@@ -11,7 +11,7 @@ Bank of Banks (BoB) is intentionally insecure software. It contains deliberate v
 
 By using this project you agree to use it solely for lawful, ethical, educational purposes.
 
-🎯 About the Project
+**About the Project**
 
 Bank of Banks (BoB) is a fictional online banking portal designed as a practice target for students learning offensive and defensive cybersecurity. It lives inside a fully isolated virtual lab and accompanies the lessons published on my YouTube channel.
 
