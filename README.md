@@ -1,4 +1,4 @@
-⚠️ READ THIS FIRST — Disclaimer
+⚠️ **READ THIS FIRST — Disclaimer**
 
 Bank of Banks (BoB) is intentionally insecure software. It contains deliberate vulnerabilities so that students can learn how attacks work, how to detect them, and how to fix them.
 
