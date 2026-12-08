@@ -1,5 +1,5 @@
 <?php
-// IMPORTANT: This file is intentionally vulnerable for educational penetration testing!
+// This file is intentionally vulnerable for educational penetration testing!
 
 // 1. Database Configuration - REPLACE THESE WITH YOUR LAB'S ACTUAL CREDENTIALS
 $servername = "localhost";
@@ -33,7 +33,6 @@ $result = mysqli_query($conn, $sql);
 // 6. Check the result
 if (mysqli_num_rows($result) > 0) {
     // Authentication successful!
-    // Students have successfully logged in (or bypassed login).
     header("Location: dashboard.php"); // Redirect to a success page
 } else {
     // Authentication failed.

@@ -173,7 +173,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
             </div>
 
-            <button type="submit">Create Account</button>
+            <button type="submit">Create an account</button>
         </form>
 
         <div class="login-link">
