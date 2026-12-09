@@ -1,13 +1,12 @@
 <?php
 // =================================================================
 // WARNING: THIS CODE IS INTENTIONALLY VULNERABLE FOR EDUCATIONAL USE
-// DO NOT USE IN A PRODUCTION ENVIRONMENT
 // =================================================================
 
 // Database Configuration (Hardcoded credentials - Vulnerability: Sensitive Data Exposure)
 $servername = "localhost";
 $username = "root";
-$password = "sunshine"; // Weak password
+$password = "sunshine"; // 
 $dbname = "vip_bank_db";
 
 // Create connection
@@ -39,10 +38,10 @@ $strings = [
         'username' => 'اسم المستخدم',
         'password' => 'كلمة المرور',
         'submit' => 'دخول',
-        'dashboard' => 'لوحة القيادة',
-        'search' => 'البحث عن معاملة مستخدم',
+        'dashboard' => 'لوحة التحكم',
+        'search' => 'البحث عن بيانات مستخدم',
         'welcome' => 'أهلاً بك، أيها المسؤول!',
-        'system_check' => 'حالة النظام: جيد'
+        'system_check' => 'حالة النظام: جيدة'
     ]
 ];
 $t = $strings[$lang];
