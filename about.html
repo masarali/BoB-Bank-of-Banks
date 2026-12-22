@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Bank of Banks</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --accent: #ffd700;
+            --paper: #f4f7f9;
+            --ink: #1e293b;
+            --muted: #64748b;
+            --line: #dbe3ea;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .topbar {
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0, 51, 102, 0.08);
+            box-shadow: 0 3px 16px rgba(15, 23, 42, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand { color: var(--primary); font-size: 24px; font-weight: 800; }
+        .nav-links { display: flex; align-items: center; gap: 28px; font-weight: 700; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links .active { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 5px; }
+        .sign-in {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+        .hero { background: var(--primary); color: var(--white); }
+        .hero-inner { padding: 82px 0 88px; }
+        .eyebrow {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+        h1 {
+            max-width: 820px;
+            margin: 14px 0 18px;
+            font-size: clamp(42px, 7vw, 68px);
+            line-height: 1.02;
+        }
+        .hero p {
+            max-width: 760px;
+            margin: 0;
+            color: #d7e5f4;
+            font-size: 20px;
+            line-height: 1.65;
+        }
+        .section { padding: 64px 0; }
+        .story-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+            gap: 28px;
+        }
+        .story, .glance, .leader, .contact-card {
+            background: var(--white);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        }
+        .story { padding: 38px 42px; }
+        .story h2, .values-heading h2, .leadership-copy h2, .directory h2 {
+            margin: 10px 0 0;
+            color: #0f172a;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.15;
+        }
+        .story p {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.75;
+        }
+        .glance {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 34px;
+        }
+        .glance strong { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+        .metric { border-bottom: 1px solid rgba(0, 51, 102, 0.18); padding: 15px 0; }
+        .metric:last-child { border-bottom: 0; }
+        .metric span { display: block; font-size: 14px; font-weight: 700; }
+        .metric b { display: block; margin-top: 5px; font-size: 32px; }
+        .values { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .values-heading { max-width: 680px; margin: 0 auto; text-align: center; }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 38px;
+        }
+        .value-card {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .value-number {
+            display: inline-flex;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 800;
+        }
+        .value-card h3 { margin: 18px 0 8px; font-size: 20px; }
+        .value-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 40px;
+        }
+        .leadership-copy p { color: var(--muted); line-height: 1.7; }
+        .leader-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .leader { padding: 22px; }
+        .leader .role { color: #94a3b8; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+        .leader h3 { margin: 8px 0 12px; font-size: 20px; }
+        .leader p { margin: 4px 0; color: var(--muted); font-size: 14px; }
+        .directory { background: var(--primary); color: var(--white); }
+        .directory-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; padding: 62px 0; }
+        .directory h2 { color: var(--white); }
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 28px;
+            color: #d7e5f4;
+        }
+        .directory-grid h3 { margin: 0 0 8px; color: var(--white); }
+        .directory-grid p { margin: 3px 0; }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: none;
+            color: #d7e5f4;
+            padding: 30px;
+        }
+        .contact-card address { margin-top: 14px; font-size: 18px; font-style: normal; line-height: 1.65; }
+        .contact-card .hours { margin-top: 20px; font-size: 14px; }
+        footer { background: #0f172a; color: #cbd5e1; }
+        .footer-inner {
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 14px;
+        }
+        .fictional { color: #fde68a; }
+        @media (max-width: 820px) {
+            .nav-links a:not(.sign-in) { display: none; }
+            .story-grid, .leadership-grid, .directory-inner { grid-template-columns: 1fr; }
+            .value-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 560px) {
+            .container { width: min(100% - 28px, 1120px); }
+            .nav-links { gap: 10px; }
+            .brand { font-size: 20px; }
+            .hero-inner { padding: 54px 0 58px; }
+            .story { padding: 28px 24px; }
+            .value-grid, .leader-grid, .directory-grid { grid-template-columns: 1fr; }
+            .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <a class="brand" href="index.html">Bank of Banks</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a class="active" href="about.html">About</a>
+                <a href="index.html#page-contact">Contact</a>
+                <a class="sign-in" href="login.php">Sign in</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <p class="eyebrow">About Bank of Banks</p>
+                <h1>A bank built around people, progress, and possibility.</h1>
+                <p>Since 1982, BoB has helped fictional families, founders, and future-focused organizations turn ambitious plans into practical financial progress.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container story-grid">
+                <article class="story">
+                    <p class="eyebrow" style="color:#003366">Our story</p>
+                    <h2>From a neighborhood branch to a digital-first institution</h2>
+                    <p>Bank of Banks began in 1982 in the fictional town of Harbor City, with a three-person team and a belief that clear advice should be available to everyone.</p>
+                    <p>Over four decades, BoB expanded through 47 branches, 12 wealth centers, and a secure digital platform used by customers in 18 fictional regions. We now serve 2.4 million personal customers and 88,000 business accounts.</p>
+                    <p>Our model combines local decision-making with responsible technology. Every product is designed to make money easier to understand, safer to manage, and more useful in everyday life.</p>
+                </article>
+                <aside class="glance">
+                    <strong>BoB at a glance</strong>
+                    <div class="metric"><span>Founded</span><b>1982</b></div>
+                    <div class="metric"><span>Branches</span><b>47</b></div>
+                    <div class="metric"><span>Customers</span><b>2.4M</b></div>
+                    <div class="metric"><span>Employees</span><b>6,300</b></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section values">
+            <div class="container">
+                <div class="values-heading">
+                    <p class="eyebrow" style="color:#003366">What guides us</p>
+                    <h2>Our values</h2>
+                </div>
+                <div class="value-grid">
+                    <article class="value-card"><span class="value-number">01</span><h3>Integrity</h3><p>We communicate clearly, make responsible decisions, and own every outcome.</p></article>
+                    <article class="value-card"><span class="value-number">02</span><h3>Access</h3><p>We design products that are understandable, inclusive, and available across channels.</p></article>
+                    <article class="value-card"><span class="value-number">03</span><h3>Innovation</h3><p>We improve banking with thoughtful technology and continuous customer feedback.</p></article>
+                    <article class="value-card"><span class="value-number">04</span><h3>Community</h3><p>We invest in financial education, local partnerships, and measurable public impact.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container leadership-grid">
+                <div class="leadership-copy">
+                    <p class="eyebrow" style="color:#003366">Leadership</p>
+                    <h2>Meet the executive team</h2>
+                    <p>A multidisciplinary leadership group responsible for customer trust, business growth, and secure innovation.</p>
+                </div>
+                <div class="leader-grid">
+                    <article class="leader"><p class="role">Chief Executive Officer</p><h3>Elias Thorne</h3><p>elias.thorne@bankofbanks.cc</p><p>+1 (555) 014-8201</p></article>
+                    <article class="leader"><p class="role">Chief Financial Officer</p><h3>Dr. Serena Patel</h3><p>serena.patel@bankofbanks.cc</p><p>+1 (555) 014-8202</p></article>
+                    <article class="leader"><p class="role">Chief Technology Officer</p><h3>Marcus Chen</h3><p>marcus.chen@bankofbanks.cc</p><p>+1 (555) 014-8203</p></article>
+                    <article class="leader"><p class="role">Chief Risk Officer</p><h3>Amina Okafor</h3><p>amina.okafor@bankofbanks.cc</p><p>+1 (555) 014-8204</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="directory">
+            <div class="container directory-inner">
+                <div>
+                    <p class="eyebrow">Company directory</p>
+                    <h2>How to reach BoB</h2>
+                    <div class="directory-grid">
+                        <div><h3>Customer Care</h3><p>+1 (555) 014-7100</p><p>care@bankofbanks.cc</p></div>
+                        <div><h3>Business Banking</h3><p>+1 (555) 014-7200</p><p>business@bankofbanks.cc</p></div>
+                        <div><h3>Fraud &amp; Security</h3><p>+1 (555) 014-7300</p><p>security@bankofbanks.cc</p></div>
+                        <div><h3>Media Relations</h3><p>+1 (555) 014-7400</p><p>press@bankofbanks.cc</p></div>
+                    </div>
+                </div>
+                <aside class="contact-card">
+                    <p class="eyebrow">Corporate headquarters</p>
+                    <address>
+                        Bank of Banks<br>
+                        100 Financial Avenue, Suite 500<br>
+                        Harbor City, HC 10101<br>
+                        Reception: +1 (555) 014-7000<br>
+                        hq@bankofbanks.cc
+                    </address>
+                    <p class="hours">Hours: Monday-Friday, 8:30 AM-5:30 PM</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Bank of Banks. All rights reserved.</p>
+            <p class="fictional">Fictional website for cybersecurity education only.</p>
+        </div>
+    </footer>
+</body>
+</html>
