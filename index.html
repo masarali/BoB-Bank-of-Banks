@@ -99,6 +99,9 @@
                     <button data-page="about" class="page-switch-btn border border-teal-600 text-teal-600 hover:bg-teal-50 font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50">
                         تعرف على رؤيتنا
                     </button>
+                    <button data-page="contact" class="page-switch-btn border border-teal-600 text-teal-600 hover:bg-teal-50 font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-50">
+                        تواصل معنا
+                    </button>
                 </div>
             </div>
 
@@ -242,14 +245,18 @@
                 </p>
 
                 <!-- Contact Form (Basic structure for demonstration) -->
-                <form onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <form onsubmit="handleFormSubmit(event)" method="post" action="#" class="space-y-6">
                     <div>
                         <label for="full_name" class="block text-sm font-medium text-gray-700 mb-1">الاسم الكامل</label>
-                        <input type="text" id="full_name" name="full_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="أدخل اسمك بالكامل">
+                        <input type="text" id="full_name" name="full_name" autocomplete="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="أدخل اسمك بالكامل">
                     </div>
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700 mb-1">البريد الإلكتروني</label>
-                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="example@bankofbanks.com">
+                        <input type="email" id="email" name="email" autocomplete="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="example@bankofbanks.com">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">موضوع الرسالة</label>
+                        <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-teal-500 focus:border-teal-500 transition duration-150" placeholder="اكتب موضوع الرسالة">
                     </div>
                     <div>
                         <label for="message" class="block text-sm font-medium text-gray-700 mb-1">الرسالة</label>
@@ -261,7 +268,7 @@
                     </button>
                     
                     <!-- Message Box for Alert replacement -->
-                    <div id="form-message" class="mt-4 p-4 text-center text-sm rounded-lg hidden" role="alert"></div>
+                    <div id="form-message" class="mt-4 p-4 text-center text-sm rounded-lg hidden" role="alert" aria-live="polite"></div>
                 </form>
 
                 <div class="mt-10 border-t pt-8 border-gray-200 text-center">
