@@ -1,0 +1,80 @@
+Bank of Banks (BoB)
+│
+└── Enterprise Network Infrastructure
+    │
+    ├── 01. DMZ (Demilitarised Zone)
+    │   ├── Web Banking Server (Apache - BoB)
+    │   ├── API Gateway
+    │   └── Reverse Proxy
+    │
+    ├── 02. Corporate / User LAN
+    │   ├── Employee Workstations
+    │   ├── Windows Desktops (BoB Lab)
+    │   └── Employee Email & Comms Services
+    │
+    ├── 03. Server / Data Centre Zone
+    │   ├── Active Directory (AD)
+    │   ├── Windows Server 2019
+    │   ├── File Servers
+    │   └── Internal Application Servers
+    │
+    ├── 04. Database / Core Banking Zone
+    │   ├── Core Banking Database
+    │   ├── Customer Accounts Database
+    │   ├── Transaction Database
+    │   └── Restricted Application Server Access
+    │
+    ├── 05. PCI / Cardholder Data Environment (CDE)
+    │   ├── Cardholder Data Systems
+    │   ├── Payment Card Processing
+    │   └── Isolated PCI-Compliant Infrastructure
+    │
+    ├── 06. SWIFT / Payments Zone
+    │   ├── SWIFT Infrastructure
+    │   ├── SEPA Payment Systems
+    │   ├── Card Processor Connections
+    │   └── Dedicated Administrative Jump Host
+    │
+    ├── 07. Management / Out-of-Band (OOB) Zone
+    │   ├── Administrative Jump Hosts
+    │   ├── Privileged Access Management (PAM)
+    │   ├── Hypervisor Management
+    │   └── Firewall Management
+    │
+    ├── 08. Security Tooling Zone
+    │   ├── SIEM (Wazuh)
+    │   ├── EDR Management Consoles
+    │   └── Vulnerability Scanners
+    │
+    ├── 09. ATM / Branch Network
+    │   ├── ATM Infrastructure
+    │   ├── Branch Office Networks
+    │   ├── Site-to-Site VPN
+    │   └── MPLS Connectivity
+    │
+    ├── 10. IoT / Operational Technology (OT) Zone
+    │   ├── CCTV Systems
+    │   ├── Physical Access / Badge Systems
+    │   ├── HVAC Systems
+    │   └── Building Management Systems
+    │
+    ├── 11. Guest / Wi-Fi Zone
+    │   ├── Guest Wireless Network
+    │   └── Internet-Only Access
+    │
+    ├── 12. Development / Testing / UAT Zone
+    │   ├── Development Servers
+    │   ├── Testing Environment
+    │   ├── User Acceptance Testing (UAT)
+    │   └── Isolated Non-Production Systems
+    │
+    ├── 13. Vendor / Third-Party Extranet
+    │   ├── Partner Connections
+    │   ├── Supplier Access
+    │   └── Restricted Third-Party Services
+    │
+    └── 14. Backup / Disaster Recovery (DR) Zone
+        ├── Backup Servers
+        ├── Backup Storage Repositories
+        ├── Disaster Recovery Infrastructure
+        └── Replication Systems
