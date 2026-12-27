@@ -1,24 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    </head>
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="login.php"> User Login</a></li>
-                <li><a href="register.php"> Register Account</a></li>
-                <li><a href="admin.php"> Admin Panel</a></li> 
-            </ul>
-        </nav>
-        </header>
-        <h2>Welcome to the Bank of Banks!</h2>
-    </body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bank of Banks - Your Secure Financial Partner</title>
@@ -68,38 +50,27 @@
 <body class="font-sans text-gray-800">
 
     <!-- Header & Navigation -->
-    <header class="bg-white shadow-lg sticky top-0 z-50">
+    <header class="bg-white shadow-lg sticky top-0 z-50 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
             <a href="#" onclick="showSection('home'); return false;" class="text-2xl font-bold text-primary tracking-wider transition duration-300 hover:text-teal-700">
                 Bank of Banks
             </a>
             
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex space-x-4 text-md font-medium">
-                <a href="#" onclick="showSection('home'); return false;" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-t-lg transition duration-150">Home</a>
-                <a href="#" onclick="showSection('services'); return false;" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-t-lg transition duration-150">Services</a>
-                <a href="about.html" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-t-lg transition duration-150">About Us</a>
-                <a href="#" onclick="showSection('contact'); return false;" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-t-lg transition duration-150">Contact</a>
-            </nav>
-
-            <!-- Login/Enroll Button -->
-            <button onclick="showSection('login');" class="hidden md:block bg-primary text-white px-5 py-2 rounded-lg font-semibold hover:bg-teal-700 transition duration-300 shadow-lg">
-                Login / Enroll
-            </button>
-            
-            <!-- Mobile Menu Button (Hamburger) -->
-            <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none p-2 rounded-md hover:bg-secondary transition duration-300">
+            <!-- Hamburger Menu Button -->
+            <button id="mobile-menu-button" class="text-primary focus:outline-none p-2 rounded-md hover:bg-secondary transition duration-300" aria-expanded="false" aria-controls="mobile-menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
             </button>
         </div>
 
         <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+        <div id="mobile-menu" class="hidden absolute right-4 top-full w-64 rounded-lg border border-gray-100 bg-white shadow-xl">
             <a href="#" onclick="showSection('home'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">Home</a>
             <a href="#" onclick="showSection('services'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">Services</a>
             <a href="about.html" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">About Us</a>
             <a href="#" onclick="showSection('contact'); closeMobileMenu(); return false;" class="block px-4 py-3 text-primary hover:bg-secondary transition duration-300">Contact</a>
-            <a href="#" onclick="showSection('login'); closeMobileMenu(); return false;" class="block px-4 py-3 bg-primary text-white hover:bg-primary/90 transition duration-300 font-semibold">Login / Enroll</a>
+            <a href="login.php" class="block px-4 py-3 text-primary hover:bg-secondary border-b border-t transition duration-300">User Login</a>
+            <a href="register.php" class="block px-4 py-3 text-primary hover:bg-secondary border-b transition duration-300">Register Account</a>
+            <a href="admin.php" class="block px-4 py-3 text-primary hover:bg-secondary transition duration-300">Admin Panel</a>
         </div>
     </header>
 
@@ -449,10 +420,12 @@
 
         mobileMenuButton.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
         });
 
         function closeMobileMenu() {
             mobileMenu.classList.add('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
         }
 
         // Initialize the page to show the home section
