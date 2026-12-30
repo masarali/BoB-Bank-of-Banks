@@ -40,6 +40,15 @@
             justify-content: space-between;
         }
         .brand { color: var(--primary); font-size: 24px; font-weight: 800; }
+        .brand-group { display: flex; align-items: center; gap: 12px; }
+        .language-link {
+            background: #2563eb;
+            color: var(--white);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
         .nav-links { display: flex; align-items: center; gap: 28px; font-weight: 700; }
         .nav-links a:hover { color: var(--primary); }
         .nav-links .active { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 5px; }
@@ -196,7 +205,10 @@
 <body>
     <header class="topbar">
         <div class="container nav">
-            <a class="brand" href="index.html">Bank of Banks</a>
+            <div class="brand-group">
+                <a class="brand" href="index.html">Bank of Banks</a>
+                <a class="language-link" href="about_ar.html" lang="ar">العربية</a>
+            </div>
             <nav class="nav-links" aria-label="Primary navigation">
                 <a href="index.html">Home</a>
                 <a class="active" href="about.html">About</a>
